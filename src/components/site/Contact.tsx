@@ -80,7 +80,7 @@ export default function Contact() {
           <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-2 text-sm font-medium text-sage-d">
             <li className="flex items-center gap-2"><Phone size={15} aria-hidden="true" /><a className="ul-draw" href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a></li>
             <li className="flex items-center gap-2"><Mail size={15} aria-hidden="true" /><a className="ul-draw" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li className="flex items-center gap-2"><MapPin size={15} aria-hidden="true" />{SITE.location}</li>
+            <li className="flex items-center gap-2"><MapPin size={15} aria-hidden="true" /><a className="ul-draw" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.location)}`} target="_blank" rel="noopener noreferrer">{SITE.location}</a></li>
           </ul>
                   </div>
       </div>

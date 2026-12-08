@@ -1,14 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { LinkButton, Logo, InstagramIcon } from "./ui";
-import { NAV, SITE } from "./data";
+import { ChevronDown } from "lucide-react";
+import { CATEGORIES, NAV, SITE } from "./data";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [dd, setDd] = useState(false);
+  // On the gallery page the booking form is on the same page, so stay here
+  const onGallery = usePathname() === "/gallery";
+  const book = onGallery ? "#contact" : "/#contact";
+  const to = (h: string) => (h === "/#contact" ? book : h);
   const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -63,11 +70,61 @@ export default function Navbar() {
             </Link>
 
             <nav aria-label="Main" className="hidden items-center gap-1 text-sm font-medium lg:flex">
-              {NAV.map((l) => (
-                <Link key={l.href} href={l.href} className="rounded-full px-4 py-2.5 transition-colors hover:bg-sage-l">
-                  {l.label}
-                </Link>
-              ))}
+              {NAV.map((l) =>
+                l.children ? (
+                  <div
+                    key={l.href}
+                    className="relative"
+                    onMouseEnter={() => setDd(true)}
+                    onMouseLeave={() => setDd(false)}
+                    onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setDd(false)}
+                    onKeyDown={(e) => e.key === "Escape" && setDd(false)}
+                  >
+                    <div className="flex items-center rounded-full transition-colors hover:bg-sage-l">
+                      <Link href={l.href} className="rounded-full py-2.5 pr-1 pl-4">{l.label}</Link>
+                      <button
+                        type="button"
+                        aria-label="Gallery categories"
+                        aria-expanded={dd}
+                        aria-controls="gallery-menu"
+                        onClick={() => setDd((v) => !v)}
+                        className="grid h-9 w-8 cursor-pointer place-items-center rounded-full"
+                      >
+                        <ChevronDown size={16} className={`transition-transform duration-200 ${dd ? "rotate-180" : ""}`} />
+                      </button>
+                    </div>
+                    <div
+                      id="gallery-menu"
+                      className={`absolute top-full left-1/2 z-10 w-60 -translate-x-1/2 pt-2 transition duration-200 ${
+                        dd ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+                      }`}
+                    >
+                      <ul className="rounded-xl bg-white p-1.5 shadow-[0_18px_40px_-16px_rgba(31,36,25,0.4),inset_0_0_0_1px_var(--color-line)]">
+                        {CATEGORIES.map((c) => (
+                          <li key={c.slug}>
+                            <Link
+                              href={`/gallery?cat=${c.slug}`}
+                              onClick={() => setDd(false)}
+                              className="block rounded-lg px-3.5 py-2.5 transition-colors hover:bg-sage-l"
+                            >
+                              {c.label}
+                            </Link>
+                          </li>
+                        ))}
+                        <li className="mt-1 border-t border-line pt-1">
+                          <Link href="/gallery" onClick={() => setDd(false)} className="block rounded-lg px-3.5 py-2.5 text-mute transition-colors hover:bg-sage-l hover:text-ink">
+                            All photos
+                          </Link>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                ) : (
+                  <Link key={l.href} href={to(l.href)} className="rounded-full px-4 py-2.5 transition-colors hover:bg-sage-l">
+                    {l.label}
+                  </Link>
+                ),
+              )}
             </nav>
 
             <div className="flex items-center gap-2">
@@ -81,7 +138,7 @@ export default function Navbar() {
                 <InstagramIcon />
               </a>
               <span className="hidden sm:block">
-                <LinkButton href="/#contact" look="saffron">
+                <LinkButton href={book} look="saffron">
                   Book Now
                 </LinkButton>
               </span>
@@ -116,19 +173,33 @@ export default function Navbar() {
       >
         <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center gap-1">
           {NAV.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              data-menu-item
-              onClick={() => setOpen(false)}
-              className="border-b border-line py-4 font-display text-4xl font-bold tracking-tight transition-colors hover:text-sage-d sm:text-5xl"
-            >
-              {l.label}
-            </Link>
+            <div key={l.href} data-menu-item className="border-b border-line">
+              <Link
+                href={to(l.href)}
+                onClick={() => setOpen(false)}
+                className="block py-3.5 font-display text-4xl font-bold tracking-tight transition-colors hover:text-sage-d sm:text-5xl"
+              >
+                {l.label}
+              </Link>
+              {l.children && (
+                <div className="flex flex-wrap gap-2 pb-4">
+                  {CATEGORIES.map((c) => (
+                    <Link
+                      key={c.slug}
+                      href={`/gallery?cat=${c.slug}`}
+                      onClick={() => setOpen(false)}
+                      className="rounded-lg bg-white px-3.5 py-2 text-sm font-medium shadow-[inset_0_0_0_1px_var(--color-line)] active:scale-95"
+                    >
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </nav>
         <div data-menu-item className="flex flex-col gap-3 sm:flex-row">
-          <LinkButton href="/#contact" look="saffron" className="w-full sm:w-auto">
+          <LinkButton href={book} look="saffron" className="w-full sm:w-auto">
             Book Now
           </LinkButton>
           <LinkButton href={`tel:${SITE.phoneRaw}`} look="outline" className="w-full sm:w-auto">
