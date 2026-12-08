@@ -1,21 +1,32 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { GALLERY, REEL } from "./data";
+import { CATEGORIES, REEL, type GalleryShot } from "./data";
 
 /**
  * Gallery wall: photographs at their own proportions in balanced columns, the
  * studio's walkthrough video among them, and a full-screen viewer (click, arrow
  * keys, Esc). No captions under pictures.
  */
-export default function GalleryView() {
+export default function GalleryView({ shots }: { shots: GalleryShot[] }) {
+  const params = useSearchParams();
+  const cat = CATEGORIES.find((c) => c.slug === params.get("cat"))?.slug ?? "all";
+  const GALLERY = cat === "all" ? shots : shots.filter((s) => s.cat === cat);
+  const wall = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const viewer = useRef<HTMLDivElement>(null);
   const last = useRef<HTMLElement | null>(null);
   const count = GALLERY.length;
+
+  // Arriving from the nav dropdown: bring the photos into view
+  useEffect(() => {
+    if (cat !== "all") requestAnimationFrame(() => wall.current?.scrollIntoView({ block: "start" }));
+  }, [cat]);
 
   const close = useCallback(() => {
     setOpen(null);
@@ -51,11 +62,38 @@ export default function GalleryView() {
 
   return (
     <>
+      <div ref={wall} className="flex flex-col gap-4 pb-6 ">
+        <nav aria-label="Filter photos" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+          {[{ slug: "all", label: "All" }, ...CATEGORIES].map((c) => {
+            const on = c.slug === cat;
+            return (
+              <Link
+                key={c.slug}
+                href={c.slug === "all" ? "/gallery" : `/gallery?cat=${c.slug}`}
+                scroll={false}
+                aria-current={on ? "true" : undefined}
+                className={`shrink-0 rounded-lg px-4 py-2.5 text-sm font-medium transition duration-200 active:scale-95 ${
+                  on ? "bg-ink text-white" : "bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-sage-l"
+                }`}
+              >
+                {c.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+
+      {GALLERY.length === 0 && (
+        <p className="rounded-bento bg-sage-l px-6 py-16 text-center text-mute">
+          New photos for this event are on the way. Have a look at <Link href="/gallery" className="font-medium text-ink underline">everything we have</Link> meanwhile.
+        </p>
+      )}
+
       <div className="columns-2 gap-3.5 md:columns-3 2xl:columns-4">
         {/* The studio's own walkthrough video leads the first column */}
-        <div data-reveal className="mb-3.5 break-inside-avoid overflow-hidden rounded-bento bg-ink">
+        {(cat === "all" || cat === "birthday") && <div data-reveal className="mb-3.5 break-inside-avoid overflow-hidden rounded-bento bg-ink">
           <video src={REEL.src} poster={REEL.poster} controls playsInline preload="none" className="block aspect-[480/848] w-full object-cover" aria-label="Walkthrough of a finished setup" />
-        </div>
+        </div>}
         {GALLERY.map((s, i) => (
           <button
             key={s.src}
@@ -74,7 +112,7 @@ export default function GalleryView() {
         ))}
       </div>
 
-      {open !== null && (
+      {open !== null && GALLERY[open] && (
         <div ref={viewer} role="dialog" aria-modal="true" aria-label="Photo viewer"
           className="fixed inset-0 z-[70] flex flex-col bg-[#11140d]/96 p-4 sm:p-6" onClick={close}>
           <div className="flex items-center justify-between text-white" onClick={(e) => e.stopPropagation()}>

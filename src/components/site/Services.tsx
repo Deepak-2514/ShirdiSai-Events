@@ -37,10 +37,12 @@ export default function Services() {
 
         <div className="relative hidden lg:col-span-5 lg:block">
           <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-bento bg-sage-l">
-            {SERVICES.map((s, i) => (
-              <Image key={s.title} src={SHOTS[s.shot].src} alt={i === active ? SHOTS[s.shot].alt : ""} fill sizes="40vw"
-                className={`object-cover transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`} />
-            ))}
+            <div className="relative h-full w-full">
+              {SERVICES.map((s, i) => (
+                <Image key={s.title} src={SHOTS[s.shot].src} alt={i === active ? SHOTS[s.shot].alt : ""} fill sizes="40vw"
+                  className={`object-cover transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`} />
+              ))}
+            </div>
           </div>
         </div>
       </div>

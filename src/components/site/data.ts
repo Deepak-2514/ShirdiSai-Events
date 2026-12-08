@@ -16,7 +16,7 @@ export const SITE = {
 export const NAV = [
   { href: "/#home", label: "Home" },
   { href: "/#services", label: "Services" },
-  { href: "/gallery", label: "Gallery" },
+  { href: "/gallery", label: "Gallery", children: true },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -47,12 +47,40 @@ export const SERVICES = [
 ];
 
 // Gallery order: portrait frames and landscape crops mixed so the columns stay balanced.
-export const GALLERY: Shot[] = [
-  SHOTS.hall, SHOTS.naira, SHOTS.giraffe, SHOTS.butterfly, SHOTS.letters,
-  SHOTS.haldi, SHOTS.gold, SHOTS.arch, SHOTS.trunks,
+// Gallery categories. Drop photos into public/gallery/<slug>/ and they appear
+// automatically (see src/lib/gallery.ts). Aim for 15 to 20 per category.
+export const CATEGORIES = [
+  { slug: "naming-ceremony", label: "Naming ceremony" },
+  { slug: "anniversary", label: "Anniversary" },
+  { slug: "haldi", label: "Haldi" },
+  { slug: "birthday", label: "Birthday" },
+  { slug: "stage-decoration", label: "Stage decoration" },
+] as const;
+export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
+export type GalleryShot = Shot & { cat: CategorySlug };
+
+// Photos we already have, filed under their category
+const own = (s: Shot, cat: CategorySlug): GalleryShot => ({ ...s, cat });
+export const BASE_GALLERY: GalleryShot[] = [
+  own(SHOTS.hall, "birthday"), own(SHOTS.naira, "birthday"), own(SHOTS.giraffe, "birthday"),
+  own(SHOTS.butterfly, "stage-decoration"), own(SHOTS.letters, "birthday"),
+  own(SHOTS.haldi, "haldi"), own(SHOTS.gold, "stage-decoration"),
+  own(SHOTS.arch, "stage-decoration"), own(SHOTS.trunks, "birthday"),
 ];
 
 export const FAQ = [
   { q: "Do you offer same-day setup?", a: "For small events we can sometimes accommodate same-day setup. Contact early to check availability." },
   { q: "Can I customize a package?", a: "Yes. All packages are modular and we provide tailored quotes." },
+];
+
+// Fallback shown when the Google Places API isn't configured (see src/lib/reviews.ts).
+// Copied from the studio's Google Maps listing. Paste the full text of any review you add.
+export type Review = { quote: string; who: string; rating: number; when?: string };
+export const FALLBACK_REVIEWS: Review[] = [
+  {
+    quote:
+      "Excellent event management service! The team did an outstanding job with beautiful decorations, creative ideas, proper planning and perfect coordination. Everything was well organised and completed on time. Their professionalism, dedication …",
+    who: "Kalyan W",
+    rating: 5,
+  },
 ];
