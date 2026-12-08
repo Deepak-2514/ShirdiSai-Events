@@ -1,0 +1,95 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { GALLERY, REEL } from "./data";
+
+/**
+ * Gallery wall: photographs at their own proportions in balanced columns, the
+ * studio's walkthrough video among them, and a full-screen viewer (click, arrow
+ * keys, Esc). No captions under pictures.
+ */
+export default function GalleryView() {
+  const [open, setOpen] = useState<number | null>(null);
+  const viewer = useRef<HTMLDivElement>(null);
+  const last = useRef<HTMLElement | null>(null);
+  const count = GALLERY.length;
+
+  const close = useCallback(() => {
+    setOpen(null);
+    last.current?.focus();
+  }, []);
+  const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + count) % count)), [count]);
+
+  useEffect(() => {
+    if (open === null) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open, close, step]);
+
+  // Open animation, once per opening
+  useEffect(() => {
+    if (open === null || !viewer.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(viewer.current, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" });
+    gsap.fromTo("[data-viewer-img]", { scale: 0.96, y: 12 }, { scale: 1, y: 0, duration: 0.5, ease: "power3.out" });
+  }, [open === null]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const btn =
+    "grid h-12 w-12 cursor-pointer place-items-center rounded-lg bg-white/10 text-white transition duration-200 hover:bg-white/20 active:scale-95";
+
+  return (
+    <>
+      <div className="columns-2 gap-3.5 md:columns-3 2xl:columns-4">
+        {/* The studio's own walkthrough video leads the first column */}
+        <div data-reveal className="mb-3.5 break-inside-avoid overflow-hidden rounded-bento bg-ink">
+          <video src={REEL.src} poster={REEL.poster} controls playsInline preload="none" className="block aspect-[480/848] w-full object-cover" aria-label="Walkthrough of a finished setup" />
+        </div>
+        {GALLERY.map((s, i) => (
+          <button
+            key={s.src}
+            type="button"
+            data-reveal
+            aria-label={`View photo ${i + 1} of ${count}: ${s.alt}`}
+            onClick={(e) => { last.current = e.currentTarget; setOpen(i); }}
+            className="group/tile mb-3.5 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-bento bg-sage-l transition duration-200 hover:-translate-y-0.5"
+          >
+            <Image
+              src={s.src} alt="" width={s.w} height={s.h}
+              sizes="(min-width:1536px) 25vw, (min-width:768px) 33vw, 50vw"
+              className="h-auto w-full transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]"
+            />
+          </button>
+        ))}
+      </div>
+
+      {open !== null && (
+        <div ref={viewer} role="dialog" aria-modal="true" aria-label="Photo viewer"
+          className="fixed inset-0 z-[70] flex flex-col bg-[#11140d]/96 p-4 sm:p-6" onClick={close}>
+          <div className="flex items-center justify-between text-white" onClick={(e) => e.stopPropagation()}>
+            <span className="text-sm font-medium tabular-nums">{open + 1} / {count}</span>
+            <button type="button" aria-label="Close viewer" onClick={close} className={btn} autoFocus><X size={22} /></button>
+          </div>
+          <div className="relative my-4 min-h-0 flex-1" onClick={(e) => e.stopPropagation()}>
+            <Image data-viewer-img key={GALLERY[open].src} src={GALLERY[open].src} alt={GALLERY[open].alt} fill sizes="100vw" priority className="object-contain" />
+          </div>
+          <div className="flex justify-center gap-3" onClick={(e) => e.stopPropagation()}>
+            <button type="button" aria-label="Previous photo" onClick={() => step(-1)} className={btn}><ChevronLeft size={24} /></button>
+            <button type="button" aria-label="Next photo" onClick={() => step(1)} className={btn}><ChevronRight size={24} /></button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

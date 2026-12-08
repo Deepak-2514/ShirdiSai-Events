@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shirdi Sai Events · Concept B: Night Gold</title>
+<meta name="description" content="Premium decor, styling and production for weddings, celebrations and corporate events across Karnataka.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* CONCEPT B — Night Gold: dark cinematic ground, full-bleed hero photo, bento services, zig-zag packages */
+:root{--bg:#0E0C0A;--s1:#171310;--s2:#211B16;--ink:#F6F1EC;--mute:#B5A999;--line:#2E261F;--gold:#D8A06B;--gold2:#F8C06D;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.4vw,74px)}
+h2 i{color:var(--gold);font-weight:500}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+section{padding:110px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:99px;font-weight:700;font-size:14px;transition:transform .18s,filter .18s,background .18s,color .18s;border:1px solid transparent}
+.btn.gold{background:linear-gradient(120deg,var(--gold2),var(--gold) 55%,#D9873F);color:#1a1209}
+.btn.gold:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.ghost{border-color:#5a4a39;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}.ul:hover{background-size:100% 1px}
+/* nav — floating pill */
+header{position:fixed;top:16px;left:0;right:0;z-index:30}
+.nav{max-width:1240px;margin:0 28px;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 22px;border-radius:99px;background:rgba(14,12,10,.7);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}
+@media(min-width:1296px){.nav{margin:0 auto}}
+.nav img{height:100px;width:auto;margin:-28px 0 -28px -14px}
+.nav nav{display:flex;gap:30px;font-size:14px;color:#e6dccf}
+.nav .r{display:flex;gap:10px;align-items:center}
+.ig{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.06);transition:.18s}.ig:hover{background:rgba(255,255,255,.14);color:var(--gold)}
+.menu{display:none}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:end;padding:0 0 72px;overflow:hidden}
+.hero>img{position:absolute;inset:0;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,10,.55) 0%,rgba(14,12,10,.15) 40%,rgba(14,12,10,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.4fr .6fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(54px,8.4vw,128px)}
+.hero h1 i{color:var(--gold2)}
+.hero .side p{color:#e3d8c9;margin-bottom:22px;font-size:17px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+[data-enter]>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}[data-enter]>*:nth-child(2){animation-delay:.18s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.strip{position:relative;z-index:2;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);display:flex;gap:44px;font-size:14px;color:#d8ccbb;grid-column:1/-1}
+.strip b{color:var(--gold2);font-weight:600}
+/* works: 2x2 big tiles */
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.head p{color:var(--mute);max-width:40ch}
+.works .grid{display:grid;grid-template-columns:1.25fr 1fr;grid-auto-rows:340px;gap:16px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;display:block;transition:transform .25s}
+.tile:hover{transform:translateY(-2px)}
+.tile img{transition:transform .8s}.tile:hover img{transform:scale(1.03)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(14,12,10,.9))}
+.tile .t{position:absolute;left:26px;bottom:24px;right:26px;z-index:2}
+.tile small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.tile h3{font-size:36px;margin:4px 0 2px}.tile p{font-size:14px;color:#d8ccbb}
+.works .tile:nth-child(1){grid-row:span 2}.works .tile:nth-child(4){grid-column:2}
+/* services bento */
+.svc{background:var(--s1)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.cell{background:var(--s2);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;justify-content:space-between;min-height:290px;transition:transform .25s,border-color .25s}
+.cell:hover{transform:translateY(-2px);border-color:#5a4529}
+.cell .n{font-family:"Cormorant Garamond",serif;font-size:76px;line-height:.8;color:transparent;-webkit-text-stroke:1px var(--gold)}
+.cell h3{font-size:34px;margin-bottom:10px}.cell p{color:var(--mute);font-size:15px;max-width:34ch}
+.cell .go{margin-top:18px;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em}
+.c1{grid-column:span 5}.c2{grid-column:span 7}.c3{grid-column:span 7}.c4{grid-column:span 5}
+.cell.photo{padding:0;position:relative;overflow:hidden;min-height:290px}
+.cell.photo img{position:absolute;inset:0;transition:transform .8s}.cell.photo:hover img{transform:scale(1.03)}
+.intro{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:22px}
+/* packages zig-zag */
+.zz{display:grid;gap:96px}
+.zr{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.zr:nth-child(even){grid-template-columns:.9fr 1.1fr}.zr:nth-child(even) .ph{order:2}
+.zr .ph{aspect-ratio:5/4;border-radius:var(--r);overflow:hidden}
+.zr .ph img{transition:transform .8s}.zr .ph:hover img{transform:scale(1.03)}
+.zr .no{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:22px;margin-bottom:14px}
+.zr h3{font-size:clamp(38px,4.4vw,60px);margin-bottom:16px}
+.zr p{color:var(--mute);max-width:40ch;margin-bottom:26px}
+/* reel + gallery */
+.reel{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-bottom:110px}
+.reel video{width:100%;max-height:560px;border-radius:var(--r);background:#000;object-fit:cover}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.mosaic figure{border-radius:12px;overflow:hidden}
+.mosaic img{transition:transform .8s}.mosaic figure:hover img{transform:scale(1.03)}
+.mosaic figure:nth-child(1){grid-row:span 2;grid-column:span 2}.mosaic figure:nth-child(4){grid-row:span 2}.mosaic figure:nth-child(6){grid-column:span 2}.mosaic figure:nth-child(9){grid-column:span 2}
+/* faq + contact */
+.fc{background:var(--s1)}
+.fc .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px}
+details{border-bottom:1px solid var(--line);padding:24px 0}details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;font-family:"Cormorant Garamond",serif;font-size:28px}
+summary::after{content:"+";color:var(--gold);transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:12px;max-width:44ch}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:38px}
+.card h3{font-size:40px}.card>p{color:var(--mute);margin:10px 0 24px}
+form{display:grid;gap:16px}label{font-size:13px;font-weight:600;color:#d8ccbb;display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:14px}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+input[type=date]{color-scheme:dark}
+.info{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;font-size:14px;color:var(--mute)}
+.map iframe{width:100%;height:400px;border:0;border-radius:var(--r);filter:invert(.92) hue-rotate(180deg) saturate(.5)}
+footer{padding:72px 0 28px;border-top:1px solid var(--line)}
+footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer img{height:130px;width:auto;margin:-30px 0 0 -16px}
+footer h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+footer ul{padding:0}footer li{list-style:none;margin-bottom:8px;font-size:14px;color:#d8ccbb}
+footer .copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#8d8272}
+@media(max-width:960px){
+ .nav nav,.nav .r .btn{display:none}.menu{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);border:0;color:var(--ink)}
+ .hero .wrap,.reel,.fc .wrap,.zr,.zr:nth-child(even){grid-template-columns:1fr}.zr:nth-child(even) .ph{order:0}.zz{gap:64px}
+ .works .grid{grid-template-columns:1fr;grid-auto-rows:300px}.works .tile:nth-child(1){grid-row:auto}.works .tile:nth-child(4){grid-column:auto}
+ .c1,.c2,.c3,.c4{grid-column:1/-1}.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+ .mosaic figure:nth-child(n){grid-column:auto;grid-row:auto}.mosaic figure:nth-child(1){grid-column:span 2}
+ .head,.intro{flex-direction:column;align-items:start;gap:16px}footer .g{grid-template-columns:1fr}section{padding:72px 0}
+ .strip{flex-wrap:wrap;gap:12px 28px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a href="#home" aria-label="Shirdi Sai Events home"><img src="../public/logo.png" alt="Shirdi Sai Events: Decor, Styling, Management"></a>
+  <nav><a class="ul" href="#home">Home</a><a class="ul" href="#services">Services</a><a class="ul" href="#gallery">Gallery</a><a class="ul" href="#packages">Packages</a><a class="ul" href="#contact">Contact</a></nav>
+  <div class="r">
+    <a class="ig" href="https://www.instagram.com/hospet_shirdisaievents_/" aria-label="Follow Shirdi Sai Events on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <a class="btn gold" href="#contact">Book Now</a>
+    <button class="menu" aria-label="Open menu">☰</button>
+  </div>
+</div></header>
+
+<main id="home">
+<section class="hero" style="padding-top:0;padding-bottom:72px">
+  <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=2000" alt="Wedding venue styled with warm lights and florals" fetchpriority="high">
+  <div class="wrap">
+    <div data-enter><h1>Designed to feel <i>unforgettable.</i></h1></div>
+    <div class="side" data-enter><p>Premium decor, styling and production for weddings, celebrations and corporate events across Karnataka.</p><div class="acts"><a class="btn gold" href="#contact">Request quote</a><a class="btn ghost" href="#gallery">See the gallery</a></div></div>
+    <div class="strip"><span><b>Decor · Styling · Management</b></span><span>Vijayanagara City, Karnataka</span><span>Weddings · Birthdays · Corporate</span></div>
+  </div>
+</section>
+
+<section class="works"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Recent work</p><h2>Rooms we have <i>dressed.</i></h2></div><p>Entrances, tables, backdrops and lounges, styled for weddings and receptions.</p></div>
+  <div class="grid">
+    <a class="tile" href="/Gallery"><img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&q=80&w=1200" alt="Luxury wedding entrance decoration"><div class="t"><small>Wedding</small><h3>Entrance Decor</h3><p>Luxury entrance decoration for weddings</p></div></a>
+    <a class="tile" href="/Gallery"><img src="https://images.unsplash.com/photo-1710854897963-d45e8e26f7fc?auto=format&fit=crop&q=80&w=900" alt="Premium reception table arrangement"><div class="t"><small>Reception</small><h3>Table Styling</h3><p>Premium table arrangements</p></div></a>
+    <a class="tile" href="/Gallery"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=900" alt="Elegant floral ceremony backdrop"><div class="t"><small>Wedding</small><h3>Ceremony Backdrop</h3><p>Elegant floral backdrop designs</p></div></a>
+    <a class="tile" href="/Gallery"><img src="https://images.unsplash.com/photo-1608655624472-49349f55d220?auto=format&fit=crop&q=80&w=900" alt="Stylish reception lounge seating"><div class="t"><small>Reception</small><h3>Reception Lounge</h3><p>Comfortable and stylish seating</p></div></a>
+  </div>
+</div></section>
+
+<section id="services" class="svc"><div class="wrap">
+  <div class="bento">
+    <div class="intro"><div><p class="eyebrow">Premium event production</p><h2>Four things we <i>do well.</i></h2></div><p style="color:var(--mute);max-width:44ch">Luxury styling, immersive decor, custom props, cinematic lighting and premium event execution for modern celebrations.</p></div>
+    <a class="cell c1" href="#contact"><span class="n">01</span><div><h3>Venue Styling</h3><p>Luxury draping, floral arrangements, stage decor and ambience styling.</p><span class="go">Explore service →</span></div></a>
+    <div class="cell photo c2"><img src="../public/drop-phone-collage.png" alt="Yellow draped mandap, butterfly backdrop and birthday set built by Shirdi Sai Events" style="object-position:55% 50%"></div>
+    <div class="cell photo c3"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&q=80&w=1400" alt="Custom balloon and prop installation"></div>
+    <a class="cell c4" href="#contact"><span class="n">02</span><div><h3>Theme Concepts</h3><p>Pinterest-inspired concepts for weddings, birthdays and premium celebrations.</p><span class="go">Explore service →</span></div></a>
+    <a class="cell c1" href="#contact"><span class="n">03</span><div><h3>Custom Props</h3><p>Statement backdrops, neon signs, installations and premium photo zones.</p><span class="go">Explore service →</span></div></a>
+    <a class="cell c2" href="#contact"><span class="n">04</span><div><h3>Setup &amp; Delivery</h3><p>Professional setup crews, logistics, teardown and complete execution support.</p><span class="go">Explore service →</span></div></a>
+  </div>
+</div></section>
+
+<section id="packages"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Core expertise</p><h2>Visual service <i>showcase.</i></h2></div><p>Each production package, in detail.</p></div>
+  <div class="zz">
+    <div class="zr"><div class="ph"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200" alt="Full venue styling" loading="lazy"></div><div><p class="no">I</p><h3>Full Venue Styling</h3><p>End-to-end draping, lighting, centerpieces and ambience.</p><a class="btn ghost" href="#contact">Request quote</a></div></div>
+    <div class="zr"><div class="ph"><img src="https://images.unsplash.com/photo-1515169067865-5387ec356754?auto=format&fit=crop&q=80&w=1200" alt="Themed packages" loading="lazy"></div><div><p class="no">II</p><h3>Themed Packages</h3><p>Weddings, birthdays, corporate: curated looks with on-site styling.</p><a class="btn ghost" href="#contact">Request quote</a></div></div>
+    <div class="zr"><div class="ph"><img src="https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&q=80&w=1200" alt="Custom props" loading="lazy"></div><div><p class="no">III</p><h3>Custom Props</h3><p>Bespoke signage, neon, backdrops and photo-op installations.</p><a class="btn ghost" href="#contact">Request quote</a></div></div>
+    <div class="zr"><div class="ph"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&q=80&w=1200" alt="Delivery and setup" loading="lazy"></div><div><p class="no">IV</p><h3>Delivery &amp; Setup</h3><p>Careful delivery with professional setup and takedown crews.</p><a class="btn ghost" href="#contact">Request quote</a></div></div>
+  </div>
+</div></section>
+
+<section id="gallery" class="svc"><div class="wrap">
+  <div class="reel">
+    <div><p class="eyebrow">From the venue</p><h2>See a setup <i>come together.</i></h2><p style="color:var(--mute);margin:20px 0 28px;max-width:38ch">A short clip from one of our event days.</p><a class="btn ghost" href="/Gallery">Open the full gallery</a></div>
+    <video src="../public/VID-20251108-WA0024.mp4" controls muted playsinline preload="metadata"></video>
+  </div>
+  <div class="head"><div><p class="eyebrow">Event inspiration</p><h2>Ideas for your <i>next moment.</i></h2></div><p>Premium event ideas, venues, celebrations and experiences.</p></div>
+  <div class="mosaic">
+    <figure><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=1000" alt="Corporate summit" loading="lazy"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=600" alt="Wedding planning" loading="lazy"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&q=80&w=600" alt="Music festival" loading="lazy"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=600" alt="Luxury gala" loading="lazy"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&q=80&w=600" alt="Networking event" loading="lazy"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=1000" alt="Product launch" loading="lazy"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&q=80&w=600" alt="Fashion show" loading="lazy"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=600" alt="Birthday event" loading="lazy"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1505232070786-2d315f0a974f?auto=format&fit=crop&q=80&w=1000" alt="Outdoor event" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section id="contact" class="fc" style="background:var(--bg)"><div class="wrap">
+  <div><p class="eyebrow">Questions</p><h2 style="margin-bottom:40px">Frequently <i>asked.</i></h2>
+    <details><summary>Do you offer same-day setup?</summary><p>For small events we can sometimes accommodate same-day setup. Contact early to check availability.</p></details>
+    <details><summary>Can I customize a package?</summary><p>Yes. All packages are modular and we provide tailored quotes.</p></details>
+  </div>
+  <div class="card" style="background:var(--s1)"><h3>Contact &amp; Booking</h3><p>Tell us date, guest count, venue and budget. We'll reply with options.</p>
+    <form action="mailto:hello@eventwibes.example" method="post" enctype="text/plain">
+      <label>Full name<input name="name" autocomplete="name" required></label>
+      <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Event date<input name="date" type="date"></label>
+      <label>Message &amp; requirements<textarea name="msg" rows="4"></textarea></label>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn gold" type="submit">Request quote</button><a class="btn ghost" href="mailto:hello@eventwibes.example">Email us</a></div>
+    </form>
+    <div class="info"><span>☎ +91 63600 49821</span><span>✉ hello@eventwibes.example</span><span>⌖ Vijayanagara City, KAR</span></div>
+    <p style="margin-top:14px;font-size:13px;color:#8d8272">We'll reply in 1–2 business days.</p>
+  </div>
+</div></section>
+<section class="map" style="padding:0 0 110px"><div class="wrap"><iframe title="Shirdi Sai Events on the map" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3848.8792564670985!2d76.3926668!3d15.274379100000015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb9d56b19ab3f55%3A0xfd05d842b480a4de!2sShiridi%20Sai%20Events!5e0!3m2!1sen!2sin!4v1780849619015!5m2!1sen!2sin"></iframe></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="g">
+    <div><img src="../public/logo.png" alt="Shirdi Sai Events"><p style="max-width:34ch;font-size:14px;color:var(--mute)">Premium decor, styling and production for weddings, celebrations and corporate events across Karnataka.</p></div>
+    <div><h4>Quick links</h4><ul><li><a class="ul" href="#home">Home</a></li><li><a class="ul" href="#services">Services</a></li><li><a class="ul" href="#gallery">Gallery</a></li><li><a class="ul" href="#packages">Packages</a></li><li><a class="ul" href="#contact">Contact</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a class="ul" href="tel:+916360049821">+91 63600 49821</a></li><li><a class="ul" href="mailto:hello@eventwibes.example">hello@eventwibes.example</a></li><li>Vijayanagara City, KAR</li><li><a class="ul" href="https://www.instagram.com/hospet_shirdisaievents_/">Instagram</a></li></ul></div>
+  </div>
+  <p class="copy">© 2026 Shirdi Sai Events. Stand-in photographs from Unsplash, to be replaced with the studio's own work.</p>
+</div></footer>
+</body>
+</html>
