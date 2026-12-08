@@ -1,41 +1,76 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-:root {
-  --font-sans-fallback: Arial, Helvetica, sans-serif;
-  --font-display: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+/* Design tokens: Sage Bento. Sage comes from the logo, saffron is the action colour. */
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f4f2ec;
+  --color-ink: #1f2419;
+  --color-mute: #5f6555;
+  --color-line: #e2dfd3;
+  --color-sage: #a3b18a;
+  --color-sage-d: #4f5d3a;
+  --color-sage-l: #e4ead9;
+  --color-saffron: #e8943a;
+  --color-saffron-d: #c97a22;
+
+  --radius-bento: 0.75rem;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
-  background: #ffffff;
-  color: #18181b;
-  font-family: var(--font-sans), var(--font-sans-fallback);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-.font-serif,
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-display);
+h3 {
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  font-weight: 700;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
+::selection {
+  background: var(--color-saffron);
+  color: #1f1307;
+}
 
-  50% {
-    transform: translateY(-12px);
+:focus-visible {
+  outline: 2px solid var(--color-sage-d);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Animated underline for text links */
+.ul-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.3s ease;
+}
+.ul-draw:hover {
+  background-size: 100% 1.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
   }
 }
