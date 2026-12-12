@@ -89,19 +89,18 @@ export default function GalleryView({ shots }: { shots: GalleryShot[] }) {
         </p>
       )}
 
-      <div className="columns-2 gap-3.5 md:columns-3 2xl:columns-4">
+      <div className="columns-2 gap-[5px] md:columns-3 md:gap-3.5 2xl:columns-4">
         {/* The studio's own walkthrough video leads the first column */}
-        {(cat === "all" || cat === "birthday") && <div data-reveal className="mb-3.5 break-inside-avoid overflow-hidden rounded-bento bg-ink">
+        {(cat === "all" || cat === "birthday") && <div className="mb-[5px] md:mb-3.5 break-inside-avoid overflow-hidden rounded-bento bg-ink">
           <video src={REEL.src} poster={REEL.poster} controls playsInline preload="none" className="block aspect-[480/848] w-full object-cover" aria-label="Walkthrough of a finished setup" />
         </div>}
         {GALLERY.map((s, i) => (
           <button
             key={s.src}
             type="button"
-            data-reveal
             aria-label={`View photo ${i + 1} of ${count}: ${s.alt}`}
             onClick={(e) => { last.current = e.currentTarget; setOpen(i); }}
-            className="group/tile mb-3.5 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-bento bg-sage-l transition duration-200 hover:-translate-y-0.5"
+            className="group/tile mb-[5px] md:mb-3.5 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-bento bg-sage-l transition duration-200 hover:-translate-y-0.5"
           >
             <Image
               src={s.src} alt="" width={s.w} height={s.h}

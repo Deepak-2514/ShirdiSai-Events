@@ -54,19 +54,15 @@ export const CATEGORIES = [
   { slug: "anniversary", label: "Anniversary" },
   { slug: "haldi", label: "Haldi" },
   { slug: "birthday", label: "Birthday" },
+  { slug: "baby-shower", label: "Baby shower" },
+  { slug: "house-warming", label: "House warming" },
   { slug: "stage-decoration", label: "Stage decoration" },
 ] as const;
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
 export type GalleryShot = Shot & { cat: CategorySlug };
 
-// Photos we already have, filed under their category
-const own = (s: Shot, cat: CategorySlug): GalleryShot => ({ ...s, cat });
-export const BASE_GALLERY: GalleryShot[] = [
-  own(SHOTS.hall, "birthday"), own(SHOTS.naira, "birthday"), own(SHOTS.giraffe, "birthday"),
-  own(SHOTS.butterfly, "stage-decoration"), own(SHOTS.letters, "birthday"),
-  own(SHOTS.haldi, "haldi"), own(SHOTS.gold, "stage-decoration"),
-  own(SHOTS.arch, "stage-decoration"), own(SHOTS.trunks, "birthday"),
-];
+// No built-in photos: everything comes from public/gallery/<category>/
+export const BASE_GALLERY: GalleryShot[] = [];
 
 export const FAQ = [
   { q: "Do you offer same-day setup?", a: "For small events we can sometimes accommodate same-day setup. Contact early to check availability." },

@@ -3,6 +3,7 @@ import Hero from "@/components/site/Hero";
 import Works from "@/components/site/Works";
 import Services from "@/components/site/Services";
 import Contact from "@/components/site/Contact";
+import { getHomeShots } from "@/lib/homeImages";
 import Testimonials from "@/components/site/Testimonials";
 
 export default function Home() {
@@ -10,7 +11,7 @@ export default function Home() {
     <SiteShell>
       <Hero />
       <Works />
-      <Services />
+      <Services shots={getHomeShots("services", 4)} />
       <Testimonials />
       <Contact />
     </SiteShell>
