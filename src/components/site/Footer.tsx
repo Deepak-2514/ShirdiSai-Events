@@ -34,7 +34,7 @@ export default function Footer() {
           </div>
         </div>
         <p className="mt-11 border-t border-[#343b29] pt-5 text-[13px] text-[#8e9582]">
-          © {new Date().getFullYear()} {SITE.name}. Stand-in photographs from Unsplash, to be replaced with the studio&apos;s own work.
+          © {new Date().getFullYear()} {SITE.name}.
         </p>
       </div>
     </footer>

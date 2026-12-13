@@ -66,14 +66,11 @@ export function Words({ text }: { text: string }) {
 }
 
 export function Logo({ light = false }: { light?: boolean }) {
+  // The emblem has black lettering, so on the dark footer it sits on a cream tile
   return (
-    <span className={`flex items-center gap-3 font-display text-lg font-bold tracking-tight whitespace-nowrap sm:text-xl ${light ? "text-white" : "text-ink"}`}>
-      <svg viewBox="0 0 40 40" className="h-8 w-8 shrink-0" aria-hidden="true">
-        <rect x="2" y="9" width="22" height="22" rx="4" fill="#cfd2c6" />
-        <path d="M38 6v28L18 20z" fill="#cfd2c6" opacity=".9" />
-        <path d="M18 20l6-3.4v6.8z" fill="#A3B18A" />
-      </svg>
-      Shirdi Sai Events
+    <span className={light ? "inline-block rounded-lg bg-canvas px-3 py-2" : "inline-block"}>
+      <Image src="/logo-gold.png" alt="Shirdi Sai Events" width={1522} height={709} priority
+        className={`w-auto ${light ? "h-16" : "h-12 sm:h-[58px]"}`} />
     </span>
   );
 }
