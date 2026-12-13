@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { gsap } from "gsap";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { CATEGORIES, REEL, type GalleryShot } from "./data";
@@ -13,10 +13,23 @@ import { CATEGORIES, REEL, type GalleryShot } from "./data";
  * studio's walkthrough video among them, and a full-screen viewer (click, arrow
  * keys, Esc). No captions under pictures.
  */
+/** Column count for the current width: 2 (phone), 3 (md), 4 (2xl). Server renders 3. */
+function useColumnCount() {
+  return useSyncExternalStore(
+    (cb) => {
+      window.addEventListener("resize", cb);
+      return () => window.removeEventListener("resize", cb);
+    },
+    () => (window.innerWidth >= 1536 ? 4 : window.innerWidth >= 768 ? 3 : 2),
+    () => 3,
+  );
+}
+
 export default function GalleryView({ shots }: { shots: GalleryShot[] }) {
   const params = useSearchParams();
   const cat = CATEGORIES.find((c) => c.slug === params.get("cat"))?.slug ?? "all";
-  const GALLERY = cat === "all" ? shots : shots.filter((s) => s.cat === cat);
+  const items = cat === "all" ? shots : shots.filter((s) => s.cat === cat);
+  const GALLERY = items.filter((s) => !s.video); // photos only: these open in the viewer
   const wall = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const viewer = useRef<HTMLDivElement>(null);
@@ -60,6 +73,59 @@ export default function GalleryView({ shots }: { shots: GalleryShot[] }) {
   const btn =
     "grid h-12 w-12 cursor-pointer place-items-center rounded-lg bg-white/10 text-white transition duration-200 hover:bg-white/20 active:scale-95";
 
+  // Masonry: each tile goes into the currently shortest column, so columns end level
+  // and reading order stays left to right.
+  const colCount = useColumnCount();
+  const tiles: { ratio: number; node: React.ReactNode }[] = [];
+  if (cat === "all" || cat === "birthday")
+    tiles.push({
+      ratio: 848 / 480,
+      node: (
+        <div key="reel" className="overflow-hidden rounded-bento bg-ink">
+          <video src={REEL.src} poster={REEL.poster} controls playsInline preload="none" className="block aspect-[480/848] w-full object-cover" aria-label="Walkthrough of a finished setup" />
+        </div>
+      ),
+    });
+  for (const s of items) {
+    if (s.video) {
+      tiles.push({
+        ratio: s.h / s.w,
+        node: (
+          <div key={s.src} className="overflow-hidden rounded-bento bg-ink">
+            <video src={`${s.src}#t=0.1`} controls playsInline preload="metadata" aria-label={s.alt} className="block h-auto w-full" style={{ aspectRatio: `${s.w} / ${s.h}` }} />
+          </div>
+        ),
+      });
+      continue;
+    }
+    const i = GALLERY.indexOf(s);
+    tiles.push({
+      ratio: s.h / s.w,
+      node: (
+        <button
+          key={s.src}
+          type="button"
+          aria-label={`View photo ${i + 1} of ${count}: ${s.alt}`}
+          onClick={(e) => { last.current = e.currentTarget; setOpen(i); }}
+          className="group/tile block w-full cursor-zoom-in overflow-hidden rounded-bento bg-sage-l transition duration-200 hover:-translate-y-0.5"
+        >
+          <Image
+            src={s.src} alt="" width={s.w} height={s.h}
+            sizes="(min-width:1536px) 25vw, (min-width:768px) 33vw, 50vw"
+            className="h-auto w-full transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]"
+          />
+        </button>
+      ),
+    });
+  }
+  const columns: typeof tiles[] = Array.from({ length: colCount }, () => []);
+  const heights = new Array(colCount).fill(0);
+  for (const t of tiles) {
+    const c = heights.indexOf(Math.min(...heights));
+    columns[c].push(t);
+    heights[c] += t.ratio;
+  }
+
   return (
     <>
       <div ref={wall} className="flex flex-col gap-4 pb-6 ">
@@ -83,31 +149,17 @@ export default function GalleryView({ shots }: { shots: GalleryShot[] }) {
         </nav>
       </div>
 
-      {GALLERY.length === 0 && (
+      {items.length === 0 && (
         <p className="rounded-bento bg-sage-l px-6 py-16 text-center text-mute">
           New photos for this event are on the way. Have a look at <Link href="/gallery" className="font-medium text-ink underline">everything we have</Link> meanwhile.
         </p>
       )}
 
-      <div className="columns-2 gap-[5px] md:columns-3 md:gap-3.5 2xl:columns-4">
-        {/* The studio's own walkthrough video leads the first column */}
-        {(cat === "all" || cat === "birthday") && <div className="mb-[5px] md:mb-3.5 break-inside-avoid overflow-hidden rounded-bento bg-ink">
-          <video src={REEL.src} poster={REEL.poster} controls playsInline preload="none" className="block aspect-[480/848] w-full object-cover" aria-label="Walkthrough of a finished setup" />
-        </div>}
-        {GALLERY.map((s, i) => (
-          <button
-            key={s.src}
-            type="button"
-            aria-label={`View photo ${i + 1} of ${count}: ${s.alt}`}
-            onClick={(e) => { last.current = e.currentTarget; setOpen(i); }}
-            className="group/tile mb-[5px] md:mb-3.5 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-bento bg-sage-l transition duration-200 hover:-translate-y-0.5"
-          >
-            <Image
-              src={s.src} alt="" width={s.w} height={s.h}
-              sizes="(min-width:1536px) 25vw, (min-width:768px) 33vw, 50vw"
-              className="h-auto w-full transition-transform duration-700 ease-out group-hover/tile:scale-[1.03]"
-            />
-          </button>
+      <div className="flex gap-[5px] md:gap-3.5">
+        {columns.map((col, ci) => (
+          <div key={ci} className="flex min-w-0 flex-1 flex-col gap-[5px] md:gap-3.5">
+            {col.map((t) => t.node)}
+          </div>
         ))}
       </div>
 

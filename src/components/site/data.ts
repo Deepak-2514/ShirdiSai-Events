@@ -59,7 +59,7 @@ export const CATEGORIES = [
   { slug: "stage-decoration", label: "Stage decoration" },
 ] as const;
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
-export type GalleryShot = Shot & { cat: CategorySlug };
+export type GalleryShot = Shot & { cat: CategorySlug; video?: boolean };
 
 // No built-in photos: everything comes from public/gallery/<category>/
 export const BASE_GALLERY: GalleryShot[] = [];
