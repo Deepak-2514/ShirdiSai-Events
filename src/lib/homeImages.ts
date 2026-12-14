@@ -10,7 +10,7 @@ const EXT = /\.(jpe?g|png|webp|avif)$/i;
  * Photos dropped into public/home/<folder>/, in filename order.
  * An empty folder returns [], and the section lays itself out without pictures.
  */
-export function getHomeShots(folder: "hero" | "services" | "recent-work", max: number): Shot[] {
+export function getHomeShots(folder: "hero" | "services" | "recent-work" | "reviews-bg", max: number): Shot[] {
   const dir = path.join(process.cwd(), "public", "home", folder);
   let own: Shot[] = [];
   if (fs.existsSync(dir)) {
