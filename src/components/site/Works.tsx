@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { LinkButton, Photo, SectionHead } from "./ui";
-import { SHOTS } from "./data";
-
-const ROW = [SHOTS.hall, SHOTS.naira, SHOTS.letters, SHOTS.arch];
+import { getHomeShots } from "@/lib/homeImages";
 
 export default function Works() {
+  // public/home/recent-work/: up to 8 photos, in filename order. No files, no section.
+  const ROW = getHomeShots("recent-work", 8);
+  if (ROW.length === 0) return null;
   return (
     <section id="work" className="mx-auto max-w-[2000px] px-4 sm:px-6 lg:px-8 2xl:px-12">
       <SectionHead title="Recent work" text="Setups from our own events. The full set is in the gallery." />

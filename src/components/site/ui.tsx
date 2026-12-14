@@ -65,12 +65,12 @@ export function Words({ text }: { text: string }) {
   );
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, className = "h-12 sm:h-[58px]" }: { light?: boolean; className?: string }) {
   // The emblem has black lettering, so on the dark footer it sits on a cream tile
   return (
     <span className={light ? "inline-block rounded-lg bg-canvas px-3 py-2" : "inline-block"}>
       <Image src="/logo-gold.png" alt="Shirdi Sai Events" width={1522} height={709} priority
-        className={`w-auto ${light ? "h-16" : "h-12 sm:h-[58px]"}`} />
+        className={`w-auto ${light ? "h-16" : className}`} />
     </span>
   );
 }
