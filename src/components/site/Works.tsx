@@ -10,9 +10,9 @@ export default function Works() {
     <section id="work" className="mx-auto max-w-[2000px] px-4 sm:px-6 lg:px-8 2xl:px-12">
       <SectionHead title="Recent work" text="Setups from our own events. The full set is in the gallery." />
       <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-        {ROW.map((s, i) => (
+        {ROW.map((s) => (
           <Link key={s.src} href="/gallery" data-reveal aria-label={`Open gallery: ${s.alt}`}
-            className={`relative block overflow-hidden rounded-bento transition duration-200 hover:-translate-y-0.5 ${i % 2 ? "aspect-[3/4] lg:mt-10" : "aspect-[3/4]"}`}>
+            className={`relative block overflow-hidden rounded-bento transition duration-200 hover:-translate-y-0.5 aspect-[3/4]`}>
             <Photo shot={s} sizes="(min-width:1024px) 25vw, 50vw" />
           </Link>
         ))}

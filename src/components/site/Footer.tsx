@@ -1,64 +1,72 @@
 import Link from "next/link";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { InstagramIcon, Logo } from "./ui";
-import { NAV, SITE } from "./data";
+import { CATEGORIES, NAV, SITE } from "./data";
 
-// Icons shown beside the footer logo, left to right. Up to three fit on a phone.
+// Icons shown under the contact line, left to right. Add an entry and it joins the row.
 const SOCIALS = [
   { label: "Follow Shirdi Sai Events on Instagram", href: SITE.instagram, icon: <InstagramIcon /> },
 ];
 
+/** Centred footer, top to bottom: logo, what we do, links, contact, socials, copyright. */
 export default function Footer() {
+  const occasions = CATEGORIES.map((c) => c.label.toLowerCase()).join(", ");
   return (
-    <footer className="mt-20 rounded-t-bento bg-ink pt-14 pb-7 text-[#d9dccf]">
-      <div className="mx-auto max-w-[2000px] px-4 sm:px-6 lg:px-8 2xl:px-12">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <div className="mb-3.5 flex items-start justify-between gap-3 lg:justify-start lg:gap-5">
-              <Link href="/#home" className="inline-block">
-                <Logo light />
-              </Link>
-              {/* Social icons sit beside the logo. Add another entry to SOCIALS and it joins the row. */}
-              <ul className="flex flex-wrap justify-end gap-2">
-                {SOCIALS.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={s.label}
-                      className="grid h-11 w-11 place-items-center rounded-full bg-[#2c3322] text-white transition duration-200 hover:-translate-y-0.5 hover:bg-saffron active:scale-95"
-                    >
-                      {s.icon}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p className="max-w-[34ch] text-sm">{SITE.blurb}</p>
-          </div>
-          <div>
-            <h4 className="mb-4 text-xs font-bold tracking-[0.18em] text-sage uppercase">Quick links</h4>
-            <ul className="space-y-2 text-sm">
-              {NAV.map((l) => (
-                <li key={l.href}>
-                  <Link className="ul-draw" href={l.href}>{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="mb-4 text-xs font-bold tracking-[0.18em] text-sage uppercase">Contact</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a className="ul-draw" href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a></li>
-              <li><a className="ul-draw break-all" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-              <li>{SITE.location}</li>
-            </ul>
-          </div>
-        </div>
-        <p className="mt-11 border-t border-[#343b29] pt-5 text-[13px] text-[#8e9582]">
-          © {new Date().getFullYear()} {SITE.name}.
+    <footer className="mt-24 rounded-t-bento bg-ink px-4 pt-14 pb-8 text-center text-[#d9dccf] sm:px-6 lg:mt-28 lg:px-8">
+      <div className="mx-auto flex max-w-[860px] flex-col items-center">
+        <Link href="/#home" className="inline-block">
+          <Logo light />
+        </Link>
+
+        <p className="mt-7 max-w-[60ch] text-[15px] leading-relaxed text-balance sm:text-base">
+          {SITE.name} is a decor, styling and event management studio in {SITE.location}. We style {occasions}.
         </p>
+
+        <nav aria-label="Footer" className="mt-9">
+          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-[15px] font-semibold text-white sm:text-base">
+            {NAV.map((l) => (
+              <li key={l.href}>
+                <Link className="ul-draw" href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <ul className="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-3 text-[15px]">
+          <li className="flex items-center gap-2">
+            <Phone size={16} aria-hidden="true" className="text-sage" />
+            <a className="ul-draw" href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a>
+          </li>
+          <li className="flex items-center gap-2">
+            <Mail size={16} aria-hidden="true" className="text-sage" />
+            <a className="ul-draw" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </li>
+          <li className="flex items-center gap-2">
+            <MapPin size={16} aria-hidden="true" className="text-sage" />
+            <span>{SITE.location}</span>
+          </li>
+        </ul>
+
+        <ul className="mt-8 flex flex-wrap justify-center gap-3">
+          {SOCIALS.map((s) => (
+            <li key={s.label}>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="grid h-11 w-11 place-items-center rounded-full bg-[#2c3322] text-white transition duration-200 hover:-translate-y-0.5 hover:bg-saffron active:scale-95"
+              >
+                {s.icon}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <p className="mx-auto mt-10 max-w-[1200px] border-t border-[#343b29] pt-5 text-sm text-[#8e9582]">
+        © {new Date().getFullYear()} {SITE.name}.
+      </p>
     </footer>
   );
 }

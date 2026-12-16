@@ -26,13 +26,14 @@ export function LinkButton({
 }
 
 export function SubmitButton({ children }: { children: ReactNode }) {
-  return <button type="submit" className={`${btnBase} ${btnLook.dark} cursor-pointer`}>{children}</button>;
+  // The booking button: saffron, larger than the rest, full width on phones
+  return <button type="submit" className={`${btnBase} ${btnLook.saffron} min-h-14 cursor-pointer px-10 text-base shadow-[0_10px_24px_-12px_rgba(201,122,34,.8)]`}>{children}</button>;
 }
 
 /** Section heading: a noun, set big, with at most one plain sentence beside it. */
 export function SectionHead({ title, text }: { title: string; text?: string }) {
   return (
-    <div className="flex flex-col gap-3 pt-20 pb-8 md:flex-row md:items-end md:justify-between md:gap-12">
+    <div className="flex flex-col gap-3 pt-24 pb-10 md:flex-row md:items-end md:justify-between md:gap-12">
       <h2 data-reveal className="text-[clamp(2.2rem,4.8vw,4rem)] text-balance">{title}</h2>
       {text && <p data-reveal className="max-w-[42ch] text-mute">{text}</p>}
     </div>

@@ -1,6 +1,15 @@
 import "server-only";
 import { FALLBACK_REVIEWS, type Review } from "@/components/site/data";
 
+// Layout-only slides so the slider can be previewed with several reviews. They are
+// never shown on the production site, only while running `npm run dev`.
+const SAMPLES: Review[] = [
+  { quote: "Sample slide for layout only. Replace with a real Google review once more come in.", who: "Sample reviewer 2", rating: 5 },
+  { quote: "Sample slide for layout only. Real reviews appear here on their own after you connect the Google key.", who: "Sample reviewer 3", rating: 5 },
+  { quote: "Sample slide for layout only. This one disappears on the live website.", who: "Sample reviewer 4", rating: 5 },
+];
+const fallback = (): Review[] => (process.env.NODE_ENV === "production" ? FALLBACK_REVIEWS : [...FALLBACK_REVIEWS, ...SAMPLES]);
+
 export type ReviewFeed = { reviews: Review[]; rating?: number; total?: number; live: boolean };
 
 /**
@@ -13,7 +22,7 @@ export type ReviewFeed = { reviews: Review[]; rating?: number; total?: number; l
 export async function getReviews(): Promise<ReviewFeed> {
   const key = process.env.GOOGLE_PLACES_API_KEY;
   const id = process.env.GOOGLE_PLACE_ID;
-  if (!key || !id) return { reviews: FALLBACK_REVIEWS, live: false };
+  if (!key || !id) return { reviews: fallback(), live: false };
 
   try {
     const res = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(id)}`, {
@@ -33,6 +42,6 @@ export async function getReviews(): Promise<ReviewFeed> {
     if (!reviews.length) throw new Error("no reviews");
     return { reviews, rating: d.rating, total: d.userRatingCount, live: true };
   } catch {
-    return { reviews: FALLBACK_REVIEWS, live: false };
+    return { reviews: fallback(), live: false };
   }
 }

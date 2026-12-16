@@ -27,14 +27,14 @@ const CARDS = [
 export default async function WhyChoose() {
   const { rating, total } = await getReviews();
   const STATS = [
-    { n: String(CATEGORIES.length), label: "Occasions styled", sub: "from naming ceremonies to stage decor" },
+    { n: String(CATEGORIES.length), label: "Occasions", sub: "naming ceremonies to stage decor" },
     { n: String(SERVICES.length), label: "Services", sub: "booked together or one at a time" },
     { n: rating ? rating.toFixed(1) : "5.0", label: "Google rating", sub: `${total ?? 10} client reviews` },
     { n: "1–2", label: "Days to reply", sub: "business days, with options" },
   ];
 
   return (
-    <section aria-labelledby="why" className="mx-auto mt-20 max-w-[2000px] px-4 sm:px-6 lg:px-8 2xl:px-12">
+    <section aria-labelledby="why" className="mx-auto mt-24 max-w-[2000px] lg:mt-28 px-4 sm:px-6 lg:px-8 2xl:px-12">
       <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
         <div data-reveal className="rounded-bento bg-white p-6 sm:p-10 lg:col-span-7">
           <h2 id="why" className="text-[clamp(2.2rem,4.4vw,3.75rem)]">Why choose us</h2>
@@ -56,18 +56,18 @@ export default async function WhyChoose() {
               <span className="font-display text-[clamp(2.4rem,4.6vw,4rem)] leading-none font-bold text-sage-d">{s.n}</span>
               <span className="mt-8 block">
                 <span className="block font-bold">{s.label}</span>
-                <span className="mt-1 block text-sm text-mute">{s.sub}</span>
+                <span className="mt-1 block text-[15px] text-mute">{s.sub}</span>
               </span>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-3 lg:mt-6 lg:gap-6">
+      <div className="mt-4 hidden gap-4 md:grid md:grid-cols-3 lg:mt-6 lg:gap-6">
         {CARDS.map((c) => (
           <article key={c.title} data-reveal className="rounded-bento bg-white p-6 transition duration-200 hover:-translate-y-0.5 sm:p-8">
             <h3 className="text-[clamp(1.4rem,2vw,1.75rem)]">{c.title}</h3>
-            <p className="mt-3 text-mute">{c.text}</p>
+            <p className="mt-3 text-[17px] text-mute">{c.text}</p>
           </article>
         ))}
       </div>
